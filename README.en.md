@@ -1,51 +1,32 @@
 # paper-review-pipeline
 
-[中文](README.md) | English
+[中文](README.md) · English
 
-This is a standalone spin-out from [`ai-collab-playbook`](https://github.com/cnfjlhj/ai-collab-playbook), focused on one thing:
-**a stable local review pipeline for AI / ML papers, including section review, issue grading, citation integrity checks, and rebuttal preparation.**
+The abstract says “better at the same budget.” The main table reports only the best scores. How many evaluations did each method get? Did failed attempts count? At what point did the authors read off the scores?
 
-It is not an automatic research engine and not a magic “make my paper strong” button. It is better understood as a structured paper QA workflow.
+This self-review workflow for AI and ML papers starts with the claims that matter most and traces each one back to the evidence. You get section notes for editing the manuscript and a separate list of issues ordered by severity.
 
-## When to Use It
+## Try it on your abstract and main table
 
-- Your paper draft is mostly there and needs a systematic local review pass
-- You want findings grouped into `P0 / P1 / P2`, not just a pile of comments
-- You want section-by-section review across abstract, introduction, method, experiments, and analysis
-- You are preparing rebuttal / review responses
-- You want one more pass on citation integrity and claim support before submission
+Place this repository in your assistant's skills directory under `paper-review-pipeline`. Provide the relevant excerpts or LaTeX source, the target venue and a claim you're unsure about. A first request might look like this.
 
-## Repository Contents
+> Check “at the same budget” against the abstract, Table 1 and the experimental setup. Point to the evidence, identify any missing records and suggest the strongest wording the current results support. Keep the review local.
 
-- [`SKILL.md`](SKILL.md): the main entry point
-- [`references/`](references): checklists, templates, parallel-review notes, and module references
+Here's one possible finding.
 
-For the broader context, see:
-- Main repo: <https://github.com/cnfjlhj/ai-collab-playbook>
-- Main article: <https://github.com/cnfjlhj/ai-collab-playbook/blob/main/docs/phd-ai-collab.md>
+| Location | Priority | Problem | Fix and verification |
+| --- | --- | --- | --- |
+| Abstract, sentence 2 and Table 1 | P0 | Both columns report best scores, but the evaluation counts are missing. | Check both run logs and recompute at a common cutoff. If the logs are unavailable, report the results separately and drop the equal-budget claim. |
 
-## How to Use It
+The [severity guide](references/p0-p2-taxonomy.md) reserves P0 for issues that block an assessment of the work. P1 affects confidence in the conclusions. P2 covers finishing touches such as caption wording.
 
-If you already use a skill-based workflow:
+## Choose a starting point
 
-1. Place this repository under your skills root with the directory name `paper-review-pipeline`
-2. Start with [`SKILL.md`](SKILL.md)
-3. Open the files in `references/` as needed
+- **Reading your own draft** — Use the [section checklist](references/section-review-checklist.md) and [report template](references/report-template.md).
+- **Checking a citation** — Follow the [citation guide](references/citation-integrity.md) to see whether the source supports the sentence. Flag anything you can't verify.
+- **Preparing a rebuttal** — Bring the exact reviewer comments and word limit to the [response guide](references/rebuttal-workflow.md).
+- **Reviewing the entire paper** — [SKILL.md](SKILL.md) selects relevant checks by default. Request [`full-parallel`](references/full-parallel-protocol.md) to keep each review track visible and reconcile disagreements at the end.
 
-If you do not use a skill framework, this repo is still useful as a paper review handbook, especially:
+The workflow never automatically submits the PDF to a review website. For an external opinion, [paperreview](https://github.com/cnfjlhj/paperreview) is a separate tool.
 
-- [`references/section-review-checklist.md`](references/section-review-checklist.md)
-- [`references/p0-p2-taxonomy.md`](references/p0-p2-taxonomy.md)
-- [`references/citation-integrity.md`](references/citation-integrity.md)
-- [`references/rebuttal-workflow.md`](references/rebuttal-workflow.md)
-
-## What It Does Not Try to Do
-
-- It does not fabricate citations or experiments
-- It does not automatically turn local review into external submission
-- It does not promise to solve every paper-quality problem for you
-
-## Notes
-
-- This standalone repo is meant to make the workflow easier to star, fork, and share on its own.
-- The mother repo `ai-collab-playbook` still keeps the long-form context, article, and cross-links to other skills.
+Part of [ai-collab-playbook](https://github.com/cnfjlhj/ai-collab-playbook). The [original essay in Chinese](https://github.com/cnfjlhj/ai-collab-playbook/blob/main/docs/phd-ai-collab.md) explains how this fits into day-to-day research.

@@ -1,51 +1,32 @@
 # paper-review-pipeline
 
-[中文] | [English](README.en.md)
+中文 · [English](README.en.md)
 
-这是一个从 [`ai-collab-playbook`](https://github.com/cnfjlhj/ai-collab-playbook) 里拆出来的独立 skill 仓，聚焦一件事：
-**把 AI / ML 论文的本地自审、问题分级、引用完整性检查、以及 rebuttal 准备收成一条更稳定的 review pipeline。**
+摘要里写了“同等预算下表现更好”，主表却只给了最终分数。投稿前碰到这种情况，先别忙着润色那句话。得回去看两边各跑了多少次评估，失败的尝试算不算，表里的数字又取自哪个时间点。
 
-它不是自动做研究的系统，也不是“把论文丢进去就一定变强”的黑箱工具；更像是一套对论文进行系统体检的工作流。
+这套 AI / ML 论文自审流程从稿件里最重要的几条结论出发，逐条找证据。最后给你两份可以对着改稿的清单。一份按章节标出原句和建议，另一份把最影响论文判断的问题排在前面。
 
-## 适用场景
+## 拿摘要和主表试一遍
 
-- 论文主体已经成形，需要系统自审
-- 想把问题按 `P0 / P1 / P2` 分级，而不是只收一堆零散意见
-- 想单独检查 abstract、introduction、method、experiments、analysis 等部分
-- 准备 rebuttal / review response，需要一套更稳定的回应框架
-- 提交前想再过一遍引用完整性与 claim support
+把本仓库放在助手的 skills 目录下，保留目录名 `paper-review-pipeline`。提供论文片段或 LaTeX 源文、目标会议和你最想确认的结论。比如可以这样问。
 
-## 仓库内容
+> 对照摘要、表 1 和实验设置，检查“同等预算”这句话。标出证据位置、还缺哪些记录，以及用现有证据最多能写到哪一步。只做本地自审。
 
-- [`SKILL.md`](SKILL.md)：主 skill 入口
-- [`references/`](references)：配套清单、模板、并行流程与模块化参考
+一条示例意见可能长这样。
 
-这里保留的是当前公开版完整内容；如果你只是想先在母仓里看简介，可以回到主仓：
-- 主仓首页：<https://github.com/cnfjlhj/ai-collab-playbook>
-- 主文章：<https://github.com/cnfjlhj/ai-collab-playbook/blob/main/docs/phd-ai-collab.md>
+| 位置 | 级别 | 问题 | 修改与核验 |
+| --- | --- | --- | --- |
+| 摘要第 2 句、表 1 | P0 | 两列都报了最优分数，但看不出评估次数是否相同 | 核对两边日志，按同一预算截点重算。拿不到记录就删掉“同等预算”的限定，分开报告结果。 |
 
-## 怎么使用
+[P0](references/p0-p2-taxonomy.md) 表示现有材料不足以判断核心结论。P1 会影响读者对结论的信心。P2 留到最后处理，例如图注里的措辞。
 
-如果你本来就在使用 skill 工作流：
+## 按手头的事情选
 
-1. 把这个仓库放进你的 skills 根目录，目录名保持为 `paper-review-pipeline`
-2. 先读 [`SKILL.md`](SKILL.md)
-3. 按需再进入 `references/` 下的清单、模板和模块说明
+- **自己读稿**　用[分章节清单](references/section-review-checklist.md)和[报告模板](references/report-template.md)做一轮检查。
+- **查引用**　按[引文核对说明](references/citation-integrity.md)确认原文是否支持这句话，查不到的先标记待核。
+- **写 rebuttal**　把评审原话和字数限制放在一起，按[回应流程](references/rebuttal-workflow.md)区分需要澄清、补证据和修改的地方。
+- **全面复查**　[SKILL.md](SKILL.md) 默认按问题选择检查项。指定 [`full-parallel`](references/full-parallel-protocol.md) 可以保留各项独立意见，再汇总分歧。
 
-如果你不是按 skill 体系在用，这个仓也依然可以直接当作论文自审手册来读，尤其是：
+自审不会自动把 PDF 提交到外部评阅网站。需要另找一份外部意见时，再单独使用 [paperreview](https://github.com/cnfjlhj/paperreview)。
 
-- [`references/section-review-checklist.md`](references/section-review-checklist.md)
-- [`references/p0-p2-taxonomy.md`](references/p0-p2-taxonomy.md)
-- [`references/citation-integrity.md`](references/citation-integrity.md)
-- [`references/rebuttal-workflow.md`](references/rebuttal-workflow.md)
-
-## 这不是它要做的事
-
-- 不替你编造引用或实验
-- 不自动把本地 review 变成外部提交
-- 不承诺替你解决所有论文质量问题
-
-## 备注
-
-- 这个独立仓优先服务“单独 star / 单独 fork / 单独引用”这类场景。
-- 母仓 `ai-collab-playbook` 继续保留总览、文章和与其它 skill 的关系说明。
+这套流程来自 [ai-collab-playbook](https://github.com/cnfjlhj/ai-collab-playbook)。[原文](https://github.com/cnfjlhj/ai-collab-playbook/blob/main/docs/phd-ai-collab.md) 介绍了它在日常科研中的用法。
